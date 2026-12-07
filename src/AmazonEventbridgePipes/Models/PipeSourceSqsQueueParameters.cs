@@ -1,0 +1,24 @@
+using System.Text.Json.Serialization;
+using AmazonEventbridgePipes.Core.Models;
+
+namespace AmazonEventbridgePipes.Models;
+
+public record PipeSourceSqsQueueParameters
+{
+    /// <summary>
+    /// The maximum number of records to include in each batch.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("BatchSize")]
+    public int? BatchSize { get; init; }
+
+    /// <summary>
+    /// The maximum length of a time to wait for events.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    [JsonPropertyName("MaximumBatchingWindowInSeconds")]
+    public int? MaximumBatchingWindowInSeconds { get; init; }
+
+    [JsonExtensionData]
+    public AdditionalProperties AdditionalProperties { get; init; } = [];
+}

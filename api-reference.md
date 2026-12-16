@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<CreatePipeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pipes.CreatePipeAsResult(new CreatePipeRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreatePipeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +91,8 @@ catch (ApiException<CreatePipeError> ex)
 **OnSuccess**: <code>[CreatePipeResponse](src/AmazonEventbridgePipes/Models/CreatePipeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgePipes/Core/Exceptions/ApiException.cs)&lt;[CreatePipeError](src/AmazonEventbridgePipes/Errors/CreatePipeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreatePipeResponse, CreatePipeError&gt;&gt; CreatePipeAsResult(CreatePipeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -115,6 +141,30 @@ catch (ApiException<DeletePipeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pipes.DeletePipeAsResult(new DeletePipeRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeletePipeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -133,6 +183,8 @@ catch (ApiException<DeletePipeError> ex)
 **OnSuccess**: <code>[DeletePipeResponse](src/AmazonEventbridgePipes/Models/DeletePipeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgePipes/Core/Exceptions/ApiException.cs)&lt;[DeletePipeError](src/AmazonEventbridgePipes/Errors/DeletePipeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeletePipeResponse, DeletePipeError&gt;&gt; DeletePipeAsResult(DeletePipeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -181,6 +233,30 @@ catch (ApiException<DescribePipeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pipes.DescribePipeAsResult(new DescribePipeRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DescribePipeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -199,6 +275,8 @@ catch (ApiException<DescribePipeError> ex)
 **OnSuccess**: <code>[DescribePipeResponse](src/AmazonEventbridgePipes/Models/DescribePipeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgePipes/Core/Exceptions/ApiException.cs)&lt;[DescribePipeError](src/AmazonEventbridgePipes/Errors/DescribePipeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DescribePipeResponse, DescribePipeError&gt;&gt; DescribePipeAsResult(DescribePipeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -247,6 +325,30 @@ catch (ApiException<ListPipesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pipes.ListPipesAsResult(new ListPipesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListPipesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -265,6 +367,8 @@ catch (ApiException<ListPipesError> ex)
 **OnSuccess**: <code>[ListPipesResponse](src/AmazonEventbridgePipes/Models/ListPipesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgePipes/Core/Exceptions/ApiException.cs)&lt;[ListPipesError](src/AmazonEventbridgePipes/Errors/ListPipesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListPipesResponse, ListPipesError&gt;&gt; ListPipesAsResult(ListPipesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -313,6 +417,30 @@ catch (ApiException<StartPipeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pipes.StartPipeAsResult(new StartPipeRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartPipeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -331,6 +459,8 @@ catch (ApiException<StartPipeError> ex)
 **OnSuccess**: <code>[StartPipeResponse](src/AmazonEventbridgePipes/Models/StartPipeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgePipes/Core/Exceptions/ApiException.cs)&lt;[StartPipeError](src/AmazonEventbridgePipes/Errors/StartPipeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartPipeResponse, StartPipeError&gt;&gt; StartPipeAsResult(StartPipeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -379,6 +509,30 @@ catch (ApiException<StopPipeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pipes.StopPipeAsResult(new StopPipeRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StopPipeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -397,6 +551,8 @@ catch (ApiException<StopPipeError> ex)
 **OnSuccess**: <code>[StopPipeResponse](src/AmazonEventbridgePipes/Models/StopPipeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgePipes/Core/Exceptions/ApiException.cs)&lt;[StopPipeError](src/AmazonEventbridgePipes/Errors/StopPipeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StopPipeResponse, StopPipeError&gt;&gt; StopPipeAsResult(StopPipeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -445,6 +601,30 @@ catch (ApiException<UpdatePipeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Pipes.UpdatePipeAsResult(new UpdatePipeRequest { Name = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdatePipeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -463,6 +643,8 @@ catch (ApiException<UpdatePipeError> ex)
 **OnSuccess**: <code>[UpdatePipeResponse](src/AmazonEventbridgePipes/Models/UpdatePipeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgePipes/Core/Exceptions/ApiException.cs)&lt;[UpdatePipeError](src/AmazonEventbridgePipes/Errors/UpdatePipeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdatePipeResponse, UpdatePipeError&gt;&gt; UpdatePipeAsResult(UpdatePipeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -518,6 +700,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -536,6 +745,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonEventbridgePipes/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgePipes/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonEventbridgePipes/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -584,6 +795,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -602,6 +837,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgePipes/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonEventbridgePipes/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -654,6 +891,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -672,6 +937,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonEventbridgePipes/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonEventbridgePipes/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
